@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Laws of Thermodynamics — Interactive Visualization</title>
+<meta name="description" content="An interactive, touch-friendly visualization of the four laws of thermodynamics: thermal equilibrium, energy conservation, entropy, and absolute zero.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>The Laws of Thermodynamics</h1>
+  <p class="intro">Four laws govern heat, work and energy in every system in the universe, from a cup of tea to a star.
+  Each panel below is alive: tap the blocks, the piston, the reservoirs and the curve, and tap the
+  numbered dots to open explanations. Everything you see is driven by the equations themselves.</p>
+  <nav class="law-nav" aria-label="Laws">
+    <a href="#zeroth">Zeroth Law</a>
+    <a href="#first">First Law</a>
+    <a href="#second">Second Law</a>
+    <a href="#third">Third Law</a>
+    <a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ ZEROTH LAW ============ -->
+<section class="panel panel-zeroth" id="zeroth" aria-labelledby="zeroth-title">
+  <h2 id="zeroth-title"><span class="law-num">0</span> Zeroth Law — Thermal Equilibrium</h2>
+  <p class="statement">If system A is in thermal equilibrium with system B, and B is in thermal equilibrium with
+  system C, then A is in thermal equilibrium with C.</p>
+  <p class="equation" aria-label="Zeroth law equation">A ~ B and B ~ C &nbsp;⇒&nbsp; A ~ C</p>
+
+  <div class="zeroth-stage">
+    <div class="blocks" role="group" aria-label="Three blocks at different temperatures">
+      <button class="block block-a" id="block-a" data-popup="z-eq" aria-label="Block A, tap for an explanation of thermal equilibrium">
+        <span class="block-name">A</span>
+        <span class="block-temp" id="temp-a">90 °C</span>
+        <span class="block-bar"><span class="block-fill" id="fill-a"></span></span>
+        <span class="block-hint">tap for equilibrium</span>
+      </button>
+      <button class="block block-b" id="block-b" data-popup="z-eq" aria-label="Block B, tap for an explanation of thermal equilibrium">
+        <span class="block-name">B</span>
+        <span class="block-temp" id="temp-b">30 °C</span>
+        <span class="block-bar"><span class="block-fill" id="fill-b"></span></span>
+        <span class="block-hint">tap for equilibrium</span>
+      </button>
+      <button class="block block-c" id="block-c" data-popup="z-eq" aria-label="Block C, tap for an explanation of thermal equilibrium">
+        <span class="block-name">C</span>
+        <span class="block-temp" id="temp-c">60 °C</span>
+        <span class="block-bar"><span class="block-fill" id="fill-c"></span></span>
+        <span class="block-hint">tap for equilibrium</span>
+      </button>
+    </div>
+    <p class="status-line" id="zeroth-status" role="status">No two blocks are in equilibrium yet. Bring a pair into contact.</p>
+    <div class="controls">
+      <button class="btn" id="contact-ab">Put A and B in contact</button>
+      <button class="btn" id="contact-bc">Put B and C in contact</button>
+      <button class="btn" id="contact-ac">Put A and C in contact</button>
+      <button class="btn btn-ghost" id="zeroth-reset">Reset</button>
+    </div>
+    <p class="panel-note">When two blocks touch, heat flows until their temperatures match.
+    Try A with B, then B with C — and watch what happens to A and C.
+    <button class="hotspot" data-popup="z-trans" aria-label="Open explanation of the transitive property">1</button>
+    <button class="hotspot" data-popup="z-temp" aria-label="Open explanation of why this defines temperature">2</button></p>
+  </div>
+</section>
+
+<!-- ============ FIRST LAW ============ -->
+<section class="panel panel-first" id="first" aria-labelledby="first-title">
+  <h2 id="first-title"><span class="law-num">1</span> First Law — Energy Is Conserved</h2>
+  <p class="statement">The change in a system's internal energy equals the heat added to it minus the work it does:
+  energy is never created or destroyed, only moved or changed in form.</p>
+  <p class="equation" aria-label="First law equation">ΔU = Q − W</p>
+  <p class="convention"><strong>Sign convention used here (physics):</strong> W is the work done
+  <em>by</em> the system. Heat added to the system is positive. Chemistry texts often use
+  ΔU = Q + W instead, with W the work done <em>on</em> the system — same physics, opposite sign for W.
+  <button class="hotspot" data-popup="f-sign" aria-label="Open explanation of the sign convention">3</button></p>
+
+  <div class="first-stage">
+    <svg class="piston-svg" viewBox="0 0 320 240" role="img" aria-label="Piston and cylinder containing a gas">
+      <defs>
+        <linearGradient id="gasGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f6a609" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#e2574c" stop-opacity="0.85"/>
+        </linearGradient>
+      </defs>
+      <rect x="70" y="20" width="180" height="200" rx="6" fill="none" stroke="#5b6b7a" stroke-width="5"/>
+      <rect id="gas-rect" x="78" y="120" width="164" height="92" fill="url(#gasGrad)"/>
+      <g class="gas-dots" id="gas-dots">
+        <circle cx="110" cy="180" r="6" fill="#7a2e12"/>
+        <circle cx="150" cy="200" r="6" fill="#7a2e12"/>
+        <circle cx="200" cy="170" r="6" fill="#7a2e12"/>
+        <circle cx="130" cy="150" r="5" fill="#7a2e12"/>
+        <circle cx="180" cy="205" r="5" fill="#7a2e12"/>
+        <circle cx="220" cy="195" r="5" fill="#7a2e12"/>
+      </g>
+      <rect id="piston-rect" x="70" y="104" width="180" height="16" rx="4" fill="#334155" stroke="#1e293b" stroke-width="2"/>
+      <rect x="152" y="30" width="16" height="76" fill="#64748b"/>
+      <text x="160" y="14" text-anchor="middle" font-size="13" fill="#334155">piston</text>
+      <text x="160" y="236" text-anchor="middle" font-size="13" fill="#334155">gas in a cylinder</text>
+    </svg>
+    <div class="first-readouts" aria-live="polite">
+      <button class="readout" data-popup="f-heat"><span class="ro-label">Heat in, Q</span><span class="ro-value" id="ro-q">0 J</span><span class="ro-hint">tap for heat</span></button>
+      <button class="readout" data-popup="f-work"><span class="ro-label">Work done by system, W</span><span class="ro-value" id="ro-w">0 J</span><span class="ro-hint">tap for work</span></button>
+      <button class="readout readout-total" data-popup="f-energy"><span class="ro-label">Change in internal energy, ΔU</span><span class="ro-value" id="ro-u">0 J</span><span class="ro-hint">tap for internal energy</span></button>
+      <p class="live-equation" id="live-equation">ΔU = Q − W = 0 J − 0 J = 0 J</p>
+      <div class="u-meter"><span class="u-meter-label">Internal energy</span><div class="u-meter-bar"><span id="u-meter-fill"></span></div></div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="add-heat">Add 10 J of heat</button>
+      <button class="btn" id="remove-heat">Remove 10 J of heat</button>
+      <button class="btn" id="expand">Expand: system does 10 J of work</button>
+      <button class="btn" id="compress">Compress: 10 J of work done on the system</button>
+      <button class="btn btn-ghost" id="first-reset">Reset</button>
+    </div>
+    <p class="panel-note">Every button changes Q or W, and ΔU always follows from the equation — try any
+    combination and watch the live equation. Tap the piston to see why it warms and cools.
+    <button class="hotspot" data-popup="f-piston" aria-label="Open explanation of the piston">4</button></p>
+  </div>
+</section>
+
+<!-- ============ SECOND LAW ============ -->
+<section class="panel panel-second" id="second" aria-labelledby="second-title">
+  <h2 id="second-title"><span class="law-num">2</span> Second Law — Entropy Never Decreases</h2>
+  <p class="statement">The entropy of an isolated system never decreases. Heat flows spontaneously from hot to cold,
+  never the reverse — and no heat engine can be perfectly efficient.</p>
+  <p class="equation" aria-label="Second law equations">ΔS ≥ 0 &nbsp;(isolated system) &nbsp;&nbsp;·&nbsp;&nbsp; η<sub>Carnot</sub> = 1 − T<sub>c</sub>/T<sub>h</sub></p>
+
+  <div class="second-stage">
+    <div class="reservoirs">
+      <div class="reservoir hot" id="res-hot">
+        <span class="res-name">Hot reservoir</span>
+        <span class="res-temp" id="temp-hot">500 K</span>
+        <label class="slider-label">T<sub>h</sub> <input type="range" id="slider-th" min="400" max="900" step="10" value="500" aria-label="Hot reservoir temperature in kelvin"> <span id="th-val">500 K</span></label>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg viewBox="0 0 120 60" class="flow-svg"><path id="flow-path" d="M10 30 H 100" stroke="#c2410c" stroke-width="5" stroke-dasharray="10 8" fill="none"/><path d="M96 20 L112 30 L96 40 Z" fill="#c2410c"/></svg>
+        <span class="flow-label" id="flow-label">heat flows this way</span>
+      </div>
+      <div class="reservoir cold" id="res-cold">
+        <span class="res-name">Cold reservoir</span>
+        <span class="res-temp" id="temp-cold">300 K</span>
+        <label class="slider-label">T<sub>c</sub> <input type="range" id="slider-tc" min="200" max="400" step="10" value="300" aria-label="Cold reservoir temperature in kelvin"> <span id="tc-val">300 K</span></label>
+      </div>
+    </div>
+
+    <div class="entropy-box">
+      <span class="entropy-label">Total entropy change, ΔS</span>
+      <div class="entropy-meter"><span id="entropy-fill"></span></div>
+      <span class="entropy-value" id="entropy-value">0.00000 J/K</span>
+      <span class="entropy-note" id="entropy-note">No heat has flowed yet. Entropy has not changed.</span>
+      <button class="hotspot" data-popup="s-entropy" aria-label="Open explanation of entropy">5</button>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="flow-spontaneous">Transfer 10 J from hot to cold</button>
+      <button class="btn" id="flow-reverse">Try to move 10 J from cold to hot</button>
+      <button class="btn btn-ghost" id="second-reset">Reset entropy</button>
+    </div>
+    <p class="reverse-msg" id="reverse-msg" role="status" hidden></p>
+
+    <div class="engine-box">
+      <h3>The heat engine <button class="hotspot" data-popup="s-engine" aria-label="Open explanation of the heat engine">6</button></h3>
+      <svg class="engine-svg" viewBox="0 0 320 190" role="img" aria-label="Heat engine diagram">
+        <rect x="90" y="8" width="140" height="30" rx="6" fill="#dc2626"/><text x="160" y="28" text-anchor="middle" font-size="14" fill="#fff">Hot, T<sub>h</sub></text>
+        <rect x="110" y="70" width="100" height="50" rx="8" fill="#334155"/><text x="160" y="100" text-anchor="middle" font-size="14" fill="#fff">Engine</text>
+        <rect x="90" y="152" width="140" height="30" rx="6" fill="#2563eb"/><text x="160" y="172" text-anchor="middle" font-size="14" fill="#fff">Cold, T<sub>c</sub></text>
+        <path d="M160 38 V 66" stroke="#c2410c" stroke-width="4" stroke-dasharray="7 5"/><path d="M152 58 L160 70 L168 58 Z" fill="#c2410c"/>
+        <path d="M160 122 V 148" stroke="#2563eb" stroke-width="4" stroke-dasharray="7 5"/><path d="M152 140 L160 152 L168 140 Z" fill="#2563eb"/>
+        <path d="M212 95 H 290" stroke="#15803d" stroke-width="4" stroke-dasharray="7 5"/><path d="M282 87 L294 95 L282 103 Z" fill="#15803d"/>
+        <text x="160" y="56" text-anchor="middle" font-size="12" fill="#7c2d12" id="engine-qh">Qh = 100 J</text>
+        <text x="160" y="142" text-anchor="middle" font-size="12" fill="#1e3a8a" id="engine-qc">Qc = 60 J</text>
+        <text x="252" y="82" text-anchor="middle" font-size="12" fill="#14532d" id="engine-w">W = 40 J</text>
+      </svg>
+      <p class="engine-readout">Carnot efficiency η = 1 − <span id="eta-tc">300</span>/<span id="eta-th">500</span> = <strong id="eta-value">40%</strong>.
+      For every 100 J taken from the hot reservoir, at most <strong id="engine-w-text">40 J</strong> becomes work and
+      <strong id="engine-qc-text">60 J</strong> must be dumped as waste heat. Move the sliders above and watch the limit change.
+      <button class="hotspot" data-popup="s-carnot" aria-label="Open explanation of the Carnot limit">7</button>
+      <button class="hotspot" data-popup="s-irrev" aria-label="Open explanation of irreversibility">8</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THIRD LAW ============ -->
+<section class="panel panel-third" id="third" aria-labelledby="third-title">
+  <h2 id="third-title"><span class="law-num">3</span> Third Law — Absolute Zero Is Unreachable</h2>
+  <p class="statement">As temperature approaches absolute zero, the entropy of a perfect crystal approaches zero —
+  and absolute zero cannot be reached in a finite number of steps.</p>
+  <p class="equation" aria-label="Third law equation">lim<sub>T→0</sub> S = 0 &nbsp;(perfect crystal) &nbsp;&nbsp;·&nbsp;&nbsp; 0 K = −273.15 °C</p>
+
+  <div class="third-stage">
+    <svg class="cooling-svg" id="cooling-svg" viewBox="0 0 360 220" role="img" aria-label="Cooling curve approaching absolute zero">
+      <line x1="40" y1="190" x2="340" y2="190" stroke="#475569" stroke-width="2"/>
+      <line x1="40" y1="190" x2="40" y2="16" stroke="#475569" stroke-width="2"/>
+      <text x="190" y="212" text-anchor="middle" font-size="12" fill="#334155">cooling steps →</text>
+      <text x="14" y="110" text-anchor="middle" font-size="12" fill="#334155" transform="rotate(-90 14 110)">temperature (K)</text>
+      <polyline id="cooling-line" fill="none" stroke="#0e7490" stroke-width="3" points=""/>
+      <g id="cooling-points"></g>
+      <text x="330" y="186" text-anchor="end" font-size="11" fill="#64748b">0 K — never reached</text>
+    </svg>
+    <p class="third-readout" role="status">Step <strong id="step-num">0</strong> of 10 · Temperature <strong id="step-temp">300 K</strong> ·
+    Entropy, relative to 300 K: <strong id="step-entropy">100%</strong></p>
+    <div class="entropy-bar-third"><span class="u-meter-label">Entropy of a perfect crystal</span><div class="u-meter-bar"><span id="third-entropy-fill"></span></div></div>
+    <div class="controls">
+      <button class="btn" id="cool-step">Take another cooling step</button>
+      <button class="btn btn-ghost" id="third-reset">Warm back to 300 K</button>
+    </div>
+    <p class="panel-note">Each step halves the remaining temperature: 300, 150, 75… Tap any point on the curve to
+    see that step. No matter how many steps you take, the temperature stays above 0 K.
+    <button class="hotspot" data-popup="t-unattain" aria-label="Open explanation of unattainability">9</button>
+    <button class="hotspot" data-popup="t-residual" aria-label="Open explanation of residual entropy">10</button>
+    <button class="hotspot" data-popup="t-zero" aria-label="Open explanation of absolute zero">11</button>
+    <button class="hotspot" data-popup="t-crystal" aria-label="Open explanation of the perfect crystal">12</button></p>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="panel panel-sources" id="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <p>Every statement and equation on this page follows a standard thermodynamics textbook. The law statements,
+  the sign convention, the Carnot efficiency and the third-law wording are traceable to:</p>
+  <ul class="source-list">
+    <li><strong>Callen, H. B. (1985).</strong> <em>Thermodynamics and an Introduction to Thermostatistics</em> (2nd ed.). Wiley. — The zeroth law and thermal equilibrium; the first law; entropy and the second law; the third law and the unattainability of absolute zero.</li>
+    <li><strong>Atkins, P., &amp; de Paula, J. (2018).</strong> <em>Physical Chemistry</em> (11th ed.). Oxford University Press. — Chapter 2, the First Law (including the ΔU = Q + W chemistry convention noted on the panel); Chapter 3, the Second and Third Laws, Carnot efficiency, and residual entropy (ice, about 3.4 J mol<sup>−1</sup> K<sup>−1</sup>).</li>
+    <li><strong>Schroeder, D. V. (2000).</strong> <em>An Introduction to Thermal Physics</em>. Addison Wesley Longman. — Temperature and equilibrium; energy and the first law; entropy and the second law; heat engines and the Carnot limit.</li>
+    <li><strong>Zemansky, M. W., &amp; Dittman, R. H. (1997).</strong> <em>Heat and Thermodynamics</em> (7th ed.). McGraw-Hill. — The four laws; the Kelvin scale and absolute zero; the third law.</li>
+    <li><strong>Fermi, E. (1956).</strong> <em>Thermodynamics</em>. Dover. — The classical statement of the laws and the thermodynamic temperature scale.</li>
+  </ul>
+  <p class="source-note">Numerical examples on this page (10 J heat transfers, the 300 K → 150 K → 75 K halving sequence,
+  the Debye T³ fall of entropy at low temperature) are illustrative calculations from the equations shown, not quoted data.</p>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p>An interactive visualization of the laws of thermodynamics. Built with plain HTML, CSS and JavaScript — no external dependencies, works offline.</p>
+</footer>
+
+<!-- Popup modal: one at a time -->
+<div class="popup-overlay" id="popup-overlay" hidden>
+  <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+    <button class="popup-close" id="popup-close" aria-label="Close popup">×</button>
+    <h3 id="popup-title"></h3>
+    <div class="popup-body" id="popup-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
