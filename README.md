@@ -4,6 +4,8 @@ An interactive, touch-friendly visualization of the four laws of thermodynamics,
 static website with no build step and no external dependencies. It works offline and deploys
 directly to GitHub Pages.
 
+**Live site:** [neilbeckwith.github.io/thermodynamics](https://neilbeckwith.github.io/thermodynamics/)
+
 ## Files
 
 - `index.html` — page structure: four law panels plus a Sources section and the popup modal.
