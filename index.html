@@ -2,12 +2,54 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
+<script>/* nb-theme: white by default; Night mode is opt-in and remembered. */
+(function(){try{var t=localStorage.getItem('nb-theme');document.documentElement.dataset.theme=(t==='night')?'night':'light';}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Laws of Thermodynamics — Interactive Visualization</title>
 <meta name="description" content="An interactive, touch-friendly visualization of the four laws of thermodynamics: thermal equilibrium, energy conservation, entropy, and absolute zero.">
 <link rel="stylesheet" href="styles.css">
+<style id="nb-theme-style">
+/* nb-theme: white default on first visit; Night mode toggle (persisted as nb-theme). */
+html{color-scheme:light}
+html[data-theme="night"]{color-scheme:dark}
+.nb-theme-bar{display:flex;justify-content:flex-end;box-sizing:border-box;max-width:1180px;margin:0 auto;padding:10px 16px 0}
+html .nb-theme-bar .nb-theme-toggle{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid #64748b;background:#ffffff;color:#111827;font:inherit;font-weight:600;cursor:pointer}
+html[data-theme="night"] .nb-theme-bar .nb-theme-toggle{background:#1e293b;color:#f8fafc;border-color:#94a3b8}
+html .nb-theme-bar .nb-theme-toggle:focus-visible{outline:3px solid #d97706;outline-offset:2px}
+
+.nb-theme-bar{max-width:880px}
+html[data-theme="light"] body{background:#ffffff;color:#1e293b}
+html[data-theme="light"] .site-header{background:#ffffff;color:#0f172a}
+html[data-theme="light"] .intro{color:#475569}
+html[data-theme="light"] .law-nav a{background:#f1f5f9;color:#0f172a;border-color:#94a3b8}
+html[data-theme="light"] .law-nav a:hover,html[data-theme="light"] .law-nav a:focus{background:#e2e8f0}
+html[data-theme="night"] body{background:#0f172a;color:#e2e8f0}
+html[data-theme="night"] .panel{background:#1e293b;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+html[data-theme="night"] .equation{background:#0f172a;border-color:#334155}
+html[data-theme="night"] .convention{background:#422006;border-color:#d97706}
+html[data-theme="night"] .panel-note,html[data-theme="night"] .entropy-note,html[data-theme="night"] .source-note,html[data-theme="night"] .site-footer{color:#b6c2d2}
+html[data-theme="night"] .readout{background:#0f172a;border-color:#334155;color:#e2e8f0}
+html[data-theme="night"] .readout-total{background:#422006;border-color:#d97706}
+html[data-theme="night"] .ro-hint{color:#b6c2d2}
+html[data-theme="night"] .btn{background:#e2e8f0;border-color:#e2e8f0;color:#0f172a}
+html[data-theme="night"] .btn-ghost{background:transparent;color:#e2e8f0;border-color:#94a3b8}
+html[data-theme="night"] .flow-label{color:#fca5a5}
+html[data-theme="night"] .reverse-msg{background:#450a0a;border-color:#b91c1c}
+html[data-theme="night"] .engine-box{border-top-color:#334155}
+html[data-theme="night"] .u-meter-bar,html[data-theme="night"] .entropy-meter{background:#334155}
+html[data-theme="night"] .popup{background:#1e293b;color:#e2e8f0}
+html[data-theme="night"] .popup .example{background:#052e16}
+html[data-theme="night"] .popup-close{background:#1e293b;color:#f8fafc;border-color:#94a3b8}
+html[data-theme="night"] svg text{fill:#e2e8f0}
+a{color:#0369a1}
+html[data-theme="night"] a{color:#7dd3fc}
+html[data-theme="night"] .law-nav a{color:#f8fafc}
+</style>
 </head>
 <body>
+<div class="nb-theme-bar"><button type="button" class="nb-theme-toggle" aria-pressed="false">Night mode</button></div>
+<script>(function(){var b=document.querySelector('.nb-theme-toggle');if(!b)return;function s(){b.setAttribute('aria-pressed',document.documentElement.dataset.theme==='night'?'true':'false');}s();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme!=='night';document.documentElement.dataset.theme=n?'night':'light';try{localStorage.setItem('nb-theme',n?'night':'light');}catch(e){}s();});})();</script>
 <header class="site-header">
   <h1>The Laws of Thermodynamics</h1>
   <p class="intro">Four laws govern heat, work and energy in every system in the universe, from a cup of tea to a star.
